@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="taxi">
+        <dropForeignKeyConstraint baseTableName="CAR" constraintName="FK_CAR_ON_ID_COLOR"/>
+    </changeSet>
+    <changeSet id="2" author="taxi">
+        <dropForeignKeyConstraint baseTableName="CAR" constraintName="FK_CAR_ON_ID_MODEL"/>
+    </changeSet>
+    <changeSet id="3" author="taxi">
+        <dropForeignKeyConstraint baseTableName="MODEL" constraintName="FK_MODEL_ON_ID_BRAND"/>
+    </changeSet>
+    <changeSet id="4" author="taxi">
+        <addColumn tableName="TAXI_ORDER">
+            <column name="COST" type="INT"/>
+        </addColumn>
+
+        <addNotNullConstraint columnName="COST" defaultNullValue="0" tableName="TAXI_ORDER"/>
+    </changeSet>
+    <changeSet id="5" author="taxi">
+        <addColumn tableName="CAR">
+            <column name="ID_RATE" type="UUID"/>
+        </addColumn>
+
+        <addNotNullConstraint columnName="ID_RATE" tableName="CAR"/>
+    </changeSet>
+    <changeSet id="6" author="taxi">
+        <addColumn tableName="TAXI_ORDER">
+            <column name="ID_RATE" type="UUID"/>
+        </addColumn>
+
+        <addNotNullConstraint columnName="ID_RATE" tableName="TAXI_ORDER"/>
+    </changeSet>
+    <changeSet id="7" author="taxi">
+        <addColumn tableName="TAXI_ORDER">
+            <column name="RATING_DRIVER" type="INT"/>
+            <column name="RATING_PASSENGER" type="INT"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="8" author="taxi">
+        <createIndex indexName="IDX_CAR_RATE" tableName="CAR">
+            <column name="ID_RATE"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="ID_RATE" baseTableName="CAR" constraintName="FK_CAR_ON_ID_RATE"
+                                 referencedColumnNames="ID" referencedTableName="RATE"/>
+    </changeSet>
+    <changeSet id="9" author="taxi">
+        <createIndex indexName="IDX_TAXI_ORDER_ID_RATE" tableName="TAXI_ORDER">
+            <column name="ID_RATE"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="ID_RATE" baseTableName="TAXI_ORDER"
+                                 constraintName="FK_TAXI_ORDER_ON_ID_RATE" referencedColumnNames="ID"
+                                 referencedTableName="RATE"/>
+    </changeSet>
+    <changeSet id="10" author="taxi">
+        <addForeignKeyConstraint baseColumnNames="ID_COLOR" baseTableName="CAR" constraintName="FK_CAR_ON_ID_COLOR"
+                                 onDelete="CASCADE" referencedColumnNames="ID" referencedTableName="COLOR"/>
+    </changeSet>
+    <changeSet id="11" author="taxi">
+        <addForeignKeyConstraint baseColumnNames="ID_MODEL" baseTableName="CAR" constraintName="FK_CAR_ON_ID_MODEL"
+                                 onDelete="CASCADE" referencedColumnNames="ID" referencedTableName="MODEL"/>
+    </changeSet>
+    <changeSet id="12" author="taxi">
+        <addForeignKeyConstraint baseColumnNames="ID_BRAND" baseTableName="MODEL" constraintName="FK_MODEL_ON_ID_BRAND"
+                                 onDelete="CASCADE" referencedColumnNames="ID" referencedTableName="BRAND"/>
+    </changeSet>
+</databaseChangeLog>
